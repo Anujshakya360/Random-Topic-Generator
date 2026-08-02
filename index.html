@@ -1,0 +1,924 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Refract — a spectrum instrument for deep-dive creators</title>
+<meta name="description" content="Spin a topic. Refract it through cosmology, psychology, philosophy, spirituality, astrology, science, mythology and history. Build the full-spectrum video outline, then practice saying it out loud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0a0c16;
+    --nebula:#161a30;
+    --nebula-soft:#1e2340;
+    --hairline:#2c3156;
+    --parchment:#f1ead8;
+    --parchment-dim:#b9b3ac;
+    --muted:#7d81a0;
+
+    --c-cosmology:#7c9eff;
+    --c-science:#5fd0c0;
+    --c-psychology:#e08fd0;
+    --c-philosophy:#f2c14e;
+    --c-spirituality:#b78bff;
+    --c-astrology:#ff8f6b;
+    --c-mythology:#6bcb77;
+    --c-history:#d9b382;
+
+    --ease:cubic-bezier(.22,1,.36,1);
+    --ease-soft:cubic-bezier(.4,0,.2,1);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 60% 40% at 15% 0%, rgba(124,158,255,0.07), transparent 60%),
+      radial-gradient(ellipse 50% 35% at 90% 15%, rgba(255,143,107,0.05), transparent 60%),
+      var(--void);
+    color:var(--parchment);
+    font-family:'Inter',sans-serif;
+    font-size:15px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    text-rendering:optimizeLegibility;
+    overflow-x:hidden;
+  }
+  h1,h2,h3{font-family:'Inter',serif;font-weight:480;margin:0;letter-spacing:-0.015em;}
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;}
+  ::selection{background:var(--c-astrology);color:#1a0f08;}
+  :focus-visible{outline:2px solid var(--c-cosmology);outline-offset:3px;border-radius:4px;}
+
+  .wrap{max-width:1120px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- starfield ---------- */
+  .stars{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:0.55;}
+  .stars span{position:absolute;width:2px;height:2px;background:var(--parchment);border-radius:50%;opacity:0.4;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:128px 0 56px;text-align:center;}
+  .eyebrow{
+    display:inline-block;font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;
+    letter-spacing:0.18em;text-transform:uppercase;color:var(--c-astrology);
+    border:1px solid rgba(255,143,107,0.3);border-radius:999px;padding:7px 16px;margin-bottom:32px;
+  }
+  .hero h1{font-size:clamp(34px,5vw,56px);line-height:1.1;letter-spacing:-0.02em;font-weight:440;max-width:760px;margin:0 auto 24px;}
+  .hero h1 em{font-style:italic;color:var(--c-astrology);font-weight:440;}
+  .hero p{font-size:16.5px;line-height:1.65;color:var(--parchment-dim);max-width:480px;margin:0 auto 40px;font-weight:400;}
+  .hero .cta{display:inline-flex;gap:14px;flex-wrap:wrap;justify-content:center;}
+
+  .btn{
+    font-family:'Inter',sans-serif;font-size:14px;font-weight:600;letter-spacing:-0.005em;cursor:pointer;
+    border-radius:10px;padding:13px 25px;border:1px solid transparent;
+    transition:transform .35s var(--ease), box-shadow .35s var(--ease), opacity .25s var(--ease), border-color .25s var(--ease), background .25s var(--ease);
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn:active{transform:translateY(0px) scale(.98);transition-duration:.1s;}
+  .btn-primary{background:var(--parchment);color:var(--void);box-shadow:0 1px 0 rgba(0,0,0,0.05);}
+  .btn-primary:hover{opacity:0.92;box-shadow:0 10px 24px -8px rgba(241,234,216,0.35);}
+  .btn-ghost{background:transparent;color:var(--parchment);border-color:var(--hairline);}
+  .btn-ghost:hover{border-color:var(--parchment-dim);background:rgba(255,255,255,0.02);}
+  .btn:disabled{opacity:0.35;cursor:not-allowed;transform:none;box-shadow:none;}
+
+  /* ---------- prism graphic ---------- */
+  .prism-figure{max-width:820px;margin:10px auto 0;}
+  .prism-figure svg{width:100%;height:auto;display:block;}
+  .beam-line{stroke:var(--parchment-dim);stroke-width:2;opacity:0.5;}
+  .fan-line{stroke-width:2;fill:none;stroke-dasharray:600;stroke-dashoffset:600;opacity:0;
+    animation:draw 1.1s ease forwards;}
+  .fan-dot{opacity:0;animation:fadeIn .5s ease forwards;}
+  .fan-label{font-family:'IBM Plex Mono',monospace;font-size:11px;fill:var(--parchment-dim);opacity:0;animation:fadeIn .5s ease forwards;}
+  @keyframes draw{to{stroke-dashoffset:0;opacity:0.9;}}
+  @keyframes fadeIn{to{opacity:1;}}
+  .prism-tri{fill:rgba(241,234,216,0.06);stroke:var(--parchment-dim);stroke-width:1.2;}
+
+  /* ---------- instrument ---------- */
+  .instrument{padding:78px 0 44px;}
+  .section-head{margin-bottom:36px;}
+  .section-head .num{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);letter-spacing:0.12em;}
+  .section-head h2{font-size:24px;margin-top:8px;font-weight:460;}
+
+  .rig{
+    display:grid;grid-template-columns:1fr 1.15fr;gap:20px;align-items:stretch;
+  }
+  @media (max-width:860px){ .rig{grid-template-columns:1fr;} }
+
+  .dial-card, .spectrum-card{
+    background:var(--nebula);border:1px solid var(--hairline);border-radius:18px;padding:28px;
+    box-shadow:0 1px 0 rgba(255,255,255,0.02) inset, 0 20px 40px -28px rgba(0,0,0,0.6);
+    display:flex;flex-direction:column;
+  }
+  .dial-card .label, .spectrum-card .label{
+    font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);
+    display:block;margin-bottom:16px;
+  }
+  .topic-stage{
+    flex:1;display:flex;align-items:center;justify-content:center;text-align:center;
+    background:radial-gradient(ellipse 90% 100% at 50% 40%, rgba(255,255,255,0.025), transparent 70%);
+    border:1px solid var(--hairline);border-radius:12px;padding:34px 20px;min-height:132px;
+    position:relative;overflow:hidden;
+  }
+  .topic-display{
+    font-family:'Fraunces',serif;font-style:italic;font-weight:440;font-size:clamp(24px,3.2vw,32px);
+    color:var(--parchment);letter-spacing:-0.01em;
+    transition:opacity .085s ease, transform .085s ease, filter .15s ease;
+  }
+  .topic-stage.spinning .topic-display{filter:blur(0.3px);}
+  .topic-display.tick{opacity:0.45;transform:translateY(2px) scale(0.985);}
+  .topic-display.settle{animation:settlePop .42s var(--ease);}
+  @keyframes settlePop{
+    0%{transform:scale(0.95);opacity:0.75;}
+    55%{transform:scale(1.03);opacity:1;}
+    100%{transform:scale(1);}
+  }
+  .dial-controls{display:flex;gap:10px;margin-top:20px;flex-wrap:wrap;}
+  .runtime-row{display:flex;align-items:center;gap:14px;margin-top:22px;padding-top:20px;border-top:1px solid var(--hairline);}
+  .runtime-row input[type=range]{
+    flex:1;accent-color:var(--c-astrology);height:4px;cursor:pointer;
+  }
+  .runtime-val{font-family:'IBM Plex Mono',monospace;font-size:12.5px;color:var(--parchment-dim);min-width:60px;text-align:right;}
+
+  .lens-grid{display:flex;flex-direction:column;gap:7px;}
+  .lens-chip{
+    display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;
+    border:1px solid var(--hairline);background:var(--nebula-soft);cursor:pointer;user-select:none;
+    transition:border-color .25s var(--ease-soft), background .25s var(--ease-soft), transform .25s var(--ease-soft);
+  }
+  .lens-chip:hover{transform:translateX(2px);border-color:var(--parchment-dim);}
+  .lens-chip .swatch{width:9px;height:9px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px transparent;transition:box-shadow .25s ease, transform .25s ease;}
+  .lens-chip.active .swatch{transform:scale(1.05);}
+  .lens-chip .name{font-weight:500;font-size:14px;letter-spacing:-0.005em;}
+  .lens-chip .tagline{font-size:12px;color:var(--muted);margin-left:auto;text-align:right;display:none;font-weight:400;}
+  @media (min-width:640px){ .lens-chip .tagline{display:block;} }
+  .lens-chip.active{border-color:var(--lens-color, var(--hairline));background:rgba(255,255,255,0.025);}
+  .lens-chip.active .swatch{box-shadow:0 0 0 4px color-mix(in srgb, var(--lens-color) 20%, transparent);}
+  .quick-row{display:flex;gap:8px;margin-bottom:16px;}
+  .quick-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:11px;padding:6.5px 12px;border-radius:999px;
+    border:1px solid var(--hairline);background:transparent;color:var(--parchment-dim);cursor:pointer;
+    transition:color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .quick-btn:hover{color:var(--parchment);border-color:var(--parchment-dim);transform:translateY(-1px);}
+
+  .rig-actions{display:flex;gap:12px;margin-top:20px;flex-wrap:wrap;}
+
+  /* ---------- readout ---------- */
+  .readout-section{padding:54px 0 110px;}
+  .empty-state{
+    border:1px dashed var(--hairline);border-radius:18px;padding:52px 30px;text-align:center;color:var(--muted);
+  }
+  .empty-state p{margin:0;font-size:14px;line-height:1.6;max-width:420px;margin:0 auto;}
+  .readout-meta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+  .readout-meta h3{font-size:19px;font-style:italic;font-weight:460;}
+  .readout-actions{display:flex;gap:8px;}
+  .icon-btn{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:8px 14px;border-radius:8px;
+    border:1px solid var(--hairline);background:var(--nebula);color:var(--parchment-dim);cursor:pointer;
+    transition:color .2s ease, border-color .2s ease, transform .2s ease;
+  }
+  .icon-btn:hover{color:var(--parchment);border-color:var(--parchment-dim);transform:translateY(-1px);}
+
+  .card-list{display:flex;flex-direction:column;gap:9px;}
+  .lens-card{
+    display:grid;grid-template-columns:3px 1fr auto;gap:20px;align-items:start;
+    background:var(--nebula);border:1px solid var(--hairline);border-radius:12px;padding:19px 22px;
+    opacity:0;transform:translateY(8px);animation:cardIn .55s var(--ease) forwards;
+    transition:border-color .2s ease;
+  }
+  .lens-card:hover{border-color:var(--parchment-dim);}
+  @keyframes cardIn{to{opacity:1;transform:translateY(0);}}
+  .lens-card .bar{align-self:stretch;border-radius:4px;background:var(--card-color);}
+  .lens-card .name{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--card-color);margin-bottom:8px;}
+  .lens-card .q{font-size:15px;line-height:1.55;color:var(--parchment);font-weight:400;}
+  .lens-card .segment{font-family:'IBM Plex Mono',monospace;font-size:11.5px;color:var(--muted);white-space:nowrap;padding-top:2px;}
+
+  /* ---------- log drawer ---------- */
+  .log-toggle{
+    position:fixed;right:22px;bottom:22px;z-index:30;
+    background:var(--nebula);border:1px solid var(--hairline);color:var(--parchment-dim);
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:11px 18px;border-radius:999px;cursor:pointer;
+    box-shadow:0 8px 24px rgba(0,0,0,0.45);transition:color .2s ease, border-color .2s ease, transform .25s var(--ease);
+  }
+  .log-toggle:hover{color:var(--parchment);border-color:var(--parchment-dim);transform:translateY(-2px);}
+  .log-drawer{
+    position:fixed;top:0;right:0;height:100%;width:340px;max-width:88vw;background:var(--nebula);
+    border-left:1px solid var(--hairline);z-index:40;transform:translateX(100%);transition:transform .4s var(--ease);
+    padding:26px 22px;overflow-y:auto;
+  }
+  .log-drawer.open{transform:translateX(0);}
+  .log-drawer h3{font-size:17px;margin-bottom:4px;font-weight:460;}
+  .log-drawer .sub{font-size:12px;color:var(--muted);margin-bottom:24px;}
+  .log-close{position:absolute;top:22px;right:20px;background:none;border:none;color:var(--muted);font-size:20px;cursor:pointer;transition:color .2s ease;}
+  .log-close:hover{color:var(--parchment);}
+  .log-empty{color:var(--muted);font-size:13px;line-height:1.6;margin-top:30px;}
+  .log-item{border:1px solid var(--hairline);border-radius:10px;padding:14px;margin-bottom:9px;cursor:pointer;transition:border-color .2s ease, transform .2s var(--ease);}
+  .log-item:hover{border-color:var(--parchment-dim);transform:translateX(-2px);}
+  .log-item .t{font-family:'Fraunces',serif;font-style:italic;font-size:14.5px;margin-bottom:6px;font-weight:440;}
+  .log-item .meta{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--muted);display:flex;justify-content:space-between;}
+  .log-item .dots{display:flex;gap:4px;margin-top:8px;}
+  .log-item .dots span{width:6px;height:6px;border-radius:50%;}
+  .scrim{position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:35;opacity:0;pointer-events:none;transition:opacity .35s var(--ease);}
+  .scrim.open{opacity:1;pointer-events:auto;}
+
+  /* ---------- practice modal ---------- */
+  .practice-overlay{
+    position:fixed;inset:0;background:rgba(6,7,14,0.9);z-index:50;display:none;
+    align-items:center;justify-content:center;padding:24px;
+  }
+  .practice-overlay.open{display:flex;animation:scrimIn .3s var(--ease);}
+  @keyframes scrimIn{from{opacity:0;}to{opacity:1;}}
+  .practice-panel{
+    background:var(--nebula);border:1px solid var(--hairline);border-radius:20px;
+    width:100%;max-width:500px;padding:38px;text-align:center;position:relative;
+    box-shadow:0 30px 70px -20px rgba(0,0,0,0.6);
+    animation:panelIn .35s var(--ease);
+  }
+  @keyframes panelIn{from{opacity:0;transform:translateY(10px) scale(.98);}to{opacity:1;transform:none;}}
+  .practice-close{position:absolute;top:18px;right:20px;background:none;border:none;color:var(--muted);font-size:22px;cursor:pointer;transition:color .2s ease;}
+  .practice-close:hover{color:var(--parchment);}
+  .mode-tabs{display:inline-flex;border:1px solid var(--hairline);border-radius:999px;padding:4px;margin-bottom:30px;}
+  .mode-tab{
+    font-family:'IBM Plex Mono',monospace;font-size:11.5px;padding:8px 16px;border-radius:999px;
+    background:none;border:none;color:var(--muted);cursor:pointer;transition:background .25s var(--ease), color .25s var(--ease);
+  }
+  .mode-tab.active{background:var(--parchment);color:var(--void);}
+  .practice-topic{font-family:'Fraunces',serif;font-style:italic;font-size:19px;font-weight:440;color:var(--parchment-dim);margin-bottom:8px;}
+  .practice-timer{font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:60px;margin:14px 0 8px;letter-spacing:0.01em;font-variant-numeric:tabular-nums;}
+  .practice-hint{font-size:12.5px;color:var(--muted);margin-bottom:28px;}
+  .practice-controls{display:flex;gap:10px;justify-content:center;}
+  .practice-notes{
+    text-align:left;max-height:180px;overflow-y:auto;margin-top:24px;padding-top:20px;
+    border-top:1px solid var(--hairline);display:none;
+  }
+  .practice-notes.show{display:block;}
+  .practice-notes .n{font-size:13.5px;line-height:1.5;margin-bottom:10px;padding-left:12px;border-left:2px solid var(--card-color);color:var(--parchment-dim);}
+  .practice-notes .n b{color:var(--card-color);font-family:'arial',monospace;font-weight:500;font-size:10.5px;letter-spacing:0.08em;text-transform:uppercase;display:block;margin-bottom:3px;}
+
+  footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:12.5px;}
+  footer a{text-decoration:underline;text-underline-offset:3px;}
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">a research instrument for creators</span>
+    <h1>Every topic has a spectrum.<br>Stop picking <em>one</em> color.</h1>
+    <p>Spin a topic, then refract it through cosmology, science, psychology, philosophy, spirituality, astrology, mythology and history — one instrument, one outline, every angle your channel needs.</p>
+    <div class="cta">
+      <button class="btn btn-primary" onclick="document.getElementById('instrument').scrollIntoView({behavior:'smooth'})">Spin a topic</button>
+    </div>
+
+    <div class="prism-figure">
+      <svg viewBox="0 0 900 380" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <line class="beam-line" x1="20" y1="190" x2="300" y2="190"/>
+        <polygon class="prism-tri" points="300,120 300,260 380,190"/>
+        <!-- fan lines generated below by JS for color + labels -->
+        <g id="fanGroup"></g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<!-- ================= INSTRUMENT ================= -->
+<section class="instrument" id="instrument">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">01 — the instrument</span>
+      <h2>Choose a topic. Choose its lenses.</h2>
+    </div>
+
+    <div class="rig">
+      <div class="dial-card">
+        <span class="label">Topic</span>
+        <div class="topic-stage" id="topicStage">
+          <div class="topic-display" id="topicDisplay">Silence</div>
+        </div>
+        <div class="dial-controls">
+          <button class="btn btn-primary" id="spinBtn">Spin topic</button>
+          <button class="btn btn-ghost" id="ownTopicBtn">Type my own</button>
+        </div>
+        <div class="runtime-row">
+          <span class="label" style="margin:0;">Target length</span>
+          <input type="range" id="runtimeSlider" min="3" max="30" value="10" step="1">
+          <span class="runtime-val mono" id="runtimeVal">10 min</span>
+        </div>
+      </div>
+
+      <div class="spectrum-card">
+        <span class="label">Spectrum — pick your lenses</span>
+        <div class="quick-row">
+          <button class="quick-btn" id="allLensBtn">All 8</button>
+          <button class="quick-btn" id="randomLensBtn">Random 3</button>
+          <button class="quick-btn" id="clearLensBtn">Clear</button>
+        </div>
+        <div class="lens-grid" id="lensGrid"></div>
+      </div>
+    </div>
+
+    <div class="rig-actions">
+      <button class="btn btn-primary" id="refractBtn">Refract topic →</button>
+      <button class="btn btn-ghost" id="practiceBtn">Practice speaking</button>
+    </div>
+  </div>
+</section>
+
+<!-- ================= READOUT ================= -->
+<section class="readout-section">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="num">02 — the readout</span>
+      <h2>Your spectrum, ready to script.</h2>
+    </div>
+    <div id="readoutBody">
+      <div class="empty-state">
+        <p>Spin a topic and hit "Refract" — each active lens will generate its own research angle and a segment length sized to your target runtime.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Refract — everything runs in your browser. Nothing you type leaves this page except what you choose to export.
+</footer>
+
+<!-- ================= LOG DRAWER ================= -->
+<button class="log-toggle mono" id="logToggleBtn">History</button>
+<div class="scrim" id="scrim"></div>
+<aside class="log-drawer" id="logDrawer">
+  <button class="log-close" id="logCloseBtn" aria-label="Close history">&times;</button>
+  <h3>Saved refractions</h3>
+  <div class="sub">Stored locally on this device.</div>
+  <div id="logList"><div class="log-empty">Nothing saved yet — refract a topic, then hit "Save" in the readout.</div></div>
+</aside>
+
+<!-- ================= PRACTICE MODAL ================= -->
+<div class="practice-overlay" id="practiceOverlay">
+  <div class="practice-panel">
+    <button class="practice-close" id="practiceCloseBtn" aria-label="Close">&times;</button>
+    <div class="mode-tabs">
+      <button class="mode-tab active" data-mode="cuff">Off the cuff</button>
+      <button class="mode-tab" data-mode="deep">Deep research</button>
+    </div>
+    <div class="practice-topic" id="practiceTopic">Silence</div>
+    <div class="practice-timer mono" id="practiceTimer">02:00</div>
+    <div class="practice-hint" id="practiceHint">Speak until the timer hits zero — no notes, no pausing.</div>
+    <div class="practice-controls">
+      <button class="btn btn-primary" id="practiceStartBtn">Start</button>
+      <button class="btn btn-ghost" id="practiceResetBtn">Reset</button>
+    </div>
+    <div class="practice-notes" id="practiceNotes"></div>
+  </div>
+</div>
+
+<script>
+/* =========================================================
+   DATA
+========================================================= */
+const LENSES = [
+  {id:'cosmology',    name:'Cosmology',    color:'var(--c-cosmology)',    hex:'#7c9eff', tagline:'zoom out to galactic time & scale'},
+  {id:'science',      name:'Science',      color:'var(--c-science)',      hex:'#5fd0c0', tagline:'what the evidence actually shows'},
+  {id:'psychology',   name:'Psychology',   color:'var(--c-psychology)',   hex:'#e08fd0', tagline:'the mind, behavior, the unconscious'},
+  {id:'philosophy',   name:'Philosophy',   color:'var(--c-philosophy)',   hex:'#f2c14e', tagline:'the arguments & thought experiments'},
+  {id:'spirituality', name:'Spirituality', color:'var(--c-spirituality)', hex:'#b78bff', tagline:'contemplative & mystical traditions'},
+  {id:'astrology',    name:'Astrology',    color:'var(--c-astrology)',    hex:'#ff8f6b', tagline:'symbol, archetype, correspondence'},
+  {id:'mythology',    name:'Mythology',    color:'var(--c-mythology)',    hex:'#6bcb77', tagline:'the old stories that explained it first'},
+  {id:'history',      name:'History',      color:'var(--c-history)',      hex:'#d9b382', tagline:'how the idea traveled through time'},
+];
+
+const TOPICS = [
+  "Time","Silence","The Moon","Death","Chaos","Free Will","Fire","Memory","Identity","Luck",
+  "Home","Mirrors","The Number Zero","Dreams","Love","Power","Boredom","The Ocean","Symmetry","Money",
+  "Fear","Beauty","Consciousness","The Sun","Gravity","Coincidence","The Voice","Shadows","Rivers","Ancestors",
+  "Sleep","Language","Masks","Thresholds","Storms","Roots","The Color Red","Echoes","Maps","Fate",
+  "Hunger","Rituals","The Desert","Twins","Doors","Salt","The Heart","Winter","Beginnings","Endings",
+  "Infinity","Nothingness","The Void","Light","Darkness","Water","Ice","Blood","Bone","Breath",
+  "Laughter","Tears","Anger","Jealousy","Trust","Betrayal","Forgiveness","Patience","Doubt","Faith",
+  "Truth","Lies","Secrets","Wisdom","Ignorance","Curiosity","Obsession","Addiction","Habit","Change",
+  "Stillness","Motion","Speed","Weight","Balance","Order","Randomness","Pattern","Noise","Numbers",
+  "Music","Rhythm","Dance","Color","Shape","Texture","Skin","Hands","Eyes","The Face",
+  "Names","Strangers","Family","Friendship","Loneliness","Crowds","Cities","Villages","Borders","Migration",
+  "Exile","Belonging","Nostalgia","The Future","The Past","History","Legacy","Inheritance","Ruins","Monuments",
+  "Libraries","Books","Stories","Symbols","Wealth","Poverty","Work","Rest","Play","Games",
+  "Competition","Cooperation","War","Peace","Justice","Law","Freedom","Rebellion","Authority","Hierarchy",
+  "Equality","Revolution","Technology","Machines","Robots","Artificial Intelligence","The Internet","Screens","Attention","Distraction",
+  "Focus","Sickness","Healing","Medicine","Pain","Pleasure","Desire","Temptation","Discipline","Willpower",
+  "Surrender","The Body","The Brain","Instinct","Intuition","Logic","Emotion","Reason","Madness","Genius",
+  "Mediocrity","Ambition","Failure","Success","Risk","Safety","Courage","Cowardice","Sacrifice","Duty",
+  "Choice","The Stars","Planets","Black Holes","Comets","Eclipses","Constellations","The Big Bang","Extinction","Evolution",
+  "Mutation","Seeds","Trees","Forests","Deserts","Mountains","Volcanoes","Earthquakes","Tides","Seasons",
+  "Weather","Animals","Predators","Swarms","Hives","Symbiosis","Parasites","Gods","Demons","Angels",
+  "Ghosts","Spirits","The Afterlife","Reincarnation","Karma","Prophecy","Omens","Paradox","Irony","Absurdity",
+  "Meaning","Purpose","Nihilism","Hope","Despair"
+];
+
+const ELABORATIONS = {
+  cosmology: [
+    "Zoom out far enough and {t} stops looking special — from a cosmic vantage point it's a flicker inside 13.8 billion years of expanding space.",
+    "The universe has no concept of {t}; scale it against galaxies and light-years and most of what feels urgent about it quietly disappears.",
+    "There may be no such thing as {t} anywhere else in the universe — for all we know it's a purely local, Earth-bound phenomenon.",
+    "Entropy is quietly working on {t} the same way it works on stars: nothing about it is exempt from decay and dispersal.",
+    "Compress the universe's timeline into a single year and {t} — like everything human — shows up in the last few seconds of December 31st.",
+    "Cosmic indifference is the real backdrop to {t}: the universe keeps expanding whether or not it ever gets resolved."
+  ],
+  science: [
+    "The empirical picture of {t} keeps getting revised — what textbooks said about it a decade ago is already partly outdated.",
+    "Underneath {t} sits a chain of physical or biological mechanisms most people never think to ask about.",
+    "Some of the strongest claims made about {t} rest on surprisingly thin evidence — replication has been harder than expected.",
+    "Researchers studying {t} keep finding that intuition and measurement disagree more often than expected.",
+    "There's a specific, testable hypothesis buried inside {t} that almost nobody bothers to state explicitly.",
+    "The history of science is full of moments where {t} turned out to work backwards from how it was first assumed to."
+  ],
+  psychology: [
+    "{t} says less about the world and more about how a mind evolved to process it under pressure.",
+    "Most people's relationship with {t} was set before they had the vocabulary to question it.",
+    "There's a predictable bias baked into how humans perceive {t} — and knowing about it doesn't make anyone immune.",
+    "Behind {t} sits a nervous system doing exactly what it was shaped by evolution to do, whether or not that's still useful.",
+    "The stories people tell about {t} are usually reconstructions after the fact, not accurate memories of what happened.",
+    "Therapists see the same pattern around {t} again and again: it's rarely actually about the thing itself."
+  ],
+  philosophy: [
+    "{t} has been a live argument for over two thousand years, and no camp has managed to close the case.",
+    "Define {t} precisely enough and the definition starts contradicting how people actually use the word.",
+    "There's a thought experiment that makes {t} feel completely different the moment you take it seriously.",
+    "Two entirely reasonable people can hold opposite views on {t} without either one being irrational.",
+    "{t} sits right at the fault line between how things are and how they ought to be.",
+    "Strip away the assumptions and {t} turns out to rest on premises almost nobody ever examines."
+  ],
+  spirituality: [
+    "Contemplative traditions treat {t} as something to sit with, not solve — the goal is presence, not an answer.",
+    "Where analysis stalls on {t}, practice — stillness, breath, ritual — tends to pick up where language leaves off.",
+    "Mystics across unrelated traditions keep describing {t} in strikingly similar terms, despite never having contact with each other.",
+    "{t} shows up in nearly every wisdom tradition as a doorway rather than a destination.",
+    "There's a version of {t} that only becomes visible once the analyzing mind quiets down.",
+    "What scripture and ritual call {t} rarely maps cleanly onto what a psychology textbook calls it."
+  ],
+  astrology: [
+    "In symbolic language, {t} maps onto a recognizable archetype — less a fact about the sky, more a pattern people project onto it.",
+    "{t} carries a planetary signature in astrological thought, treated as correspondence rather than causation.",
+    "Whether or not it's taken literally, {t} functions as a shared symbolic shorthand people use to talk about themselves.",
+    "The astrological reading of {t} says more about the human need for pattern than about the stars themselves.",
+    "{t} recurs as a motif across birth charts the same way archetypes recur across myth — same shape, different names.",
+    "Skeptics and believers actually agree on one thing about {t}: it's a language people use to narrate their lives."
+  ],
+  mythology: [
+    "Long before science existed, a myth already tried to explain {t} — usually through a god, a monster, or a punishment.",
+    "Nearly every ancient culture personified {t} as a figure with a name, a face, and a temper.",
+    "The oldest surviving story about {t} is stranger, and more violent, than the sanitized version taught today.",
+    "{t} was too important to leave unexplained, so it got a creation myth of its own.",
+    "Trace {t} back far enough and it stops being an idea and becomes a character in someone's cosmology.",
+    "Cultures that never had contact with each other independently invented near-identical myths about {t}."
+  ],
+  history: [
+    "The meaning of {t} has quietly flipped at least once in recorded history — what it signaled centuries ago isn't what it signals now.",
+    "{t} was once regulated, taxed, or outlawed by someone who understood exactly how much power it carried.",
+    "A single historical event reshaped how entire societies thought about {t}, and most people alive today have never heard of it.",
+    "The first serious written record of {t} comes from a source that was almost certainly wrong about parts of it.",
+    "{t} has been used as propaganda, currency, and taboo — sometimes all three within the same century.",
+    "What counts as normal around {t} today would have looked radical, even dangerous, a hundred years ago."
+  ]
+};
+
+/* =========================================================
+   STATE
+========================================================= */
+const state = {
+  topic: "Silence",
+  activeLenses: new Set(['cosmology','psychology','philosophy']),
+  runtime: 10,
+  currentCards: null,
+  log: JSON.parse(localStorage.getItem('refract_log') || '[]')
+};
+
+const $ = id => document.getElementById(id);
+const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+/* =========================================================
+   STARFIELD
+========================================================= */
+(function stars(){
+  const el = $('stars');
+  let html = '';
+  for(let i=0;i<70;i++){
+    const x = Math.random()*100, y = Math.random()*100, s = Math.random()*1.6+0.6, o = Math.random()*0.6+0.2;
+    html += `<span style="left:${x}%;top:${y}%;width:${s}px;height:${s}px;opacity:${o}"></span>`;
+  }
+  el.innerHTML = html;
+})();
+
+/* =========================================================
+   HERO PRISM SVG
+========================================================= */
+(function buildFan(){
+  const g = $('fanGroup');
+  const apex = {x:380,y:190};
+  const endX = 860;
+  const n = LENSES.length;
+  const topY = 30, botY = 350;
+  const step = (botY-topY)/(n-1);
+  let html = '';
+  LENSES.forEach((lens,i)=>{
+    const y = topY + i*step;
+    const midX = apex.x + (endX-apex.x)*0.55;
+    const path = `M${apex.x},${apex.y} Q${midX},${apex.y + (y-apex.y)*0.3} ${endX-70},${y}`;
+    const delay = (i*0.09).toFixed(2);
+    html += `<path class="fan-line" d="${path}" style="stroke:${lens.hex};animation-delay:${delay}s"/>`;
+    html += `<circle class="fan-dot" cx="${endX-70}" cy="${y}" r="4" fill="${lens.hex}" style="animation-delay:${(0.9+i*0.05).toFixed(2)}s"/>`;
+    html += `<text class="fan-label" x="${endX-58}" y="${y+4}" style="animation-delay:${(1+i*0.05).toFixed(2)}s">${lens.name}</text>`;
+  });
+  g.innerHTML = html;
+})();
+
+/* =========================================================
+   LENS GRID
+========================================================= */
+function renderLensGrid(){
+  $('lensGrid').innerHTML = LENSES.map(l => `
+    <div class="lens-chip ${state.activeLenses.has(l.id)?'active':''}" data-id="${l.id}" style="--lens-color:${l.hex}">
+      <span class="swatch" style="background:${l.hex}"></span>
+      <span class="name">${l.name}</span>
+      <span class="tagline">${l.tagline}</span>
+    </div>
+  `).join('');
+  document.querySelectorAll('.lens-chip').forEach(chip=>{
+    chip.addEventListener('click', ()=>{
+      const id = chip.dataset.id;
+      state.activeLenses.has(id) ? state.activeLenses.delete(id) : state.activeLenses.add(id);
+      renderLensGrid();
+    });
+  });
+}
+renderLensGrid();
+
+$('allLensBtn').onclick = ()=>{ LENSES.forEach(l=>state.activeLenses.add(l.id)); renderLensGrid(); };
+$('clearLensBtn').onclick = ()=>{ state.activeLenses.clear(); renderLensGrid(); };
+$('randomLensBtn').onclick = ()=>{
+  state.activeLenses.clear();
+  const shuffled = [...LENSES].sort(()=>Math.random()-0.5).slice(0,3);
+  shuffled.forEach(l=>state.activeLenses.add(l.id));
+  renderLensGrid();
+};
+
+/* =========================================================
+   TOPIC DIAL
+========================================================= */
+let audioCtx = null;
+function getAudioCtx(){
+  if(!audioCtx){
+    try{ audioCtx = new (window.AudioContext||window.webkitAudioContext)(); }catch(e){ return null; }
+  }
+  if(audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+function spinTick(pitch){
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = pitch;
+  gain.gain.setValueAtTime(0.05, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.045);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.05);
+}
+
+function spinSettleSound(){
+  const ctx = getAudioCtx();
+  if(!ctx) return;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'sine';
+  osc.frequency.setValueAtTime(520, ctx.currentTime);
+  osc.frequency.exponentialRampToValueAtTime(720, ctx.currentTime + 0.16);
+  gain.gain.setValueAtTime(0.0001, ctx.currentTime);
+  gain.gain.linearRampToValueAtTime(0.11, ctx.currentTime + 0.02);
+  gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + 0.45);
+  osc.connect(gain); gain.connect(ctx.destination);
+  osc.start();
+  osc.stop(ctx.currentTime + 0.46);
+}
+
+function spinTopic(){
+  $('spinBtn').disabled = true;
+  $('topicStage').classList.add('spinning');
+  const display = $('topicDisplay');
+  display.classList.remove('settle');
+
+  const finalTopic = pick(TOPICS);
+  const totalTicks = 15;
+  let tick = 0;
+
+  // moderate ease-out: starts brisk (~40ms), stretches to a settled stop (~190ms) — roughly 1.3s total
+  function nextDelay(i){
+    const p = i / totalTicks;
+    const eased = 1 - Math.pow(1 - p, 2.6);
+    return 40 + eased * 150;
+  }
+
+  function swap(text){
+    display.classList.add('tick');
+    requestAnimationFrame(()=>{
+      display.textContent = text;
+      requestAnimationFrame(()=> display.classList.remove('tick'));
+    });
+  }
+
+  function step(){
+    if(tick >= totalTicks){
+      swap(finalTopic);
+      state.topic = finalTopic;
+      $('topicStage').classList.remove('spinning');
+      setTimeout(()=> display.classList.add('settle'), 90);
+      spinSettleSound();
+      $('spinBtn').disabled = false;
+      return;
+    }
+    let candidate;
+    do{ candidate = pick(TOPICS); } while(candidate === display.textContent && TOPICS.length > 1);
+    swap(candidate);
+    spinTick(880 - tick * 24);
+    tick++;
+    setTimeout(step, nextDelay(tick));
+  }
+  step();
+}
+$('spinBtn').onclick = spinTopic;
+
+$('ownTopicBtn').onclick = ()=>{
+  const val = prompt("Type the topic you want to refract:", state.topic);
+  if(val && val.trim()){
+    state.topic = val.trim();
+    const display = $('topicDisplay');
+    display.textContent = state.topic;
+    display.classList.remove('settle');
+    void display.offsetWidth;
+    display.classList.add('settle');
+  }
+};
+
+$('runtimeSlider').oninput = (e)=>{
+  state.runtime = parseInt(e.target.value,10);
+  $('runtimeVal').textContent = state.runtime + ' min';
+};
+
+/* =========================================================
+   REFRACT → build the outline
+========================================================= */
+function buildOutline(){
+  const active = LENSES.filter(l => state.activeLenses.has(l.id));
+  if(active.length === 0) return null;
+  const per = (state.runtime / active.length);
+  return active.map(l => ({
+    lensId: l.id,
+    name: l.name,
+    hex: l.hex,
+    text: pick(ELABORATIONS[l.id]).replace('{t}', state.topic),
+    minutes: per
+  }));
+}
+
+function renderReadout(topic, cards){
+  const body = $('readoutBody');
+  if(!cards || cards.length === 0){
+    body.innerHTML = `<div class="empty-state"><p>Select at least one lens from the spectrum, then hit "Refract".</p></div>`;
+    return;
+  }
+  const cardsHtml = cards.map((c,i)=>`
+    <div class="lens-card" style="--card-color:${c.hex}; animation-delay:${(i*0.06).toFixed(2)}s">
+      <div class="bar"></div>
+      <div>
+        <div class="name">${c.name}</div>
+        <div class="q">${c.text}</div>
+      </div>
+      <div class="segment">~${c.minutes.toFixed(1)} min</div>
+    </div>
+  `).join('');
+
+  body.innerHTML = `
+    <div class="readout-meta">
+      <h3>"${topic}" — full spectrum</h3>
+      <div class="readout-actions">
+        <button class="icon-btn" id="copyBtn">Copy outline</button>
+        <button class="icon-btn" id="downloadBtn">Download .txt</button>
+        <button class="icon-btn" id="saveBtn">Save</button>
+      </div>
+    </div>
+    <div class="card-list">${cardsHtml}</div>
+  `;
+
+  $('copyBtn').onclick = ()=> copyOutline(topic, cards);
+  $('downloadBtn').onclick = ()=> downloadOutline(topic, cards);
+  $('saveBtn').onclick = ()=> saveToLog(topic, cards);
+}
+
+$('refractBtn').onclick = ()=>{
+  const cards = buildOutline();
+  state.currentCards = cards;
+  renderReadout(state.topic, cards);
+  if(cards) document.querySelector('.readout-section').scrollIntoView({behavior:'smooth', block:'start'});
+};
+
+function outlineText(topic, cards){
+  let out = `REFRACT — "${topic}"\nTarget runtime: ~${state.runtime} min\n\n`;
+  cards.forEach(c=>{
+    out += `[${c.name.toUpperCase()}] ~${c.minutes.toFixed(1)} min\n${c.text}\n\n`;
+  });
+  return out;
+}
+
+function copyOutline(topic, cards){
+  navigator.clipboard.writeText(outlineText(topic, cards)).then(()=>{
+    $('copyBtn').textContent = 'Copied ✓';
+    setTimeout(()=> $('copyBtn').textContent = 'Copy outline', 1500);
+  });
+}
+
+function downloadOutline(topic, cards){
+  const blob = new Blob([outlineText(topic, cards)], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `refract-${topic.toLowerCase().replace(/[^a-z0-9]+/g,'-')}.txt`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================
+   LOG (localStorage)
+========================================================= */
+function saveToLog(topic, cards){
+  const entry = {id: Date.now(), topic, cards, runtime: state.runtime, ts: new Date().toISOString()};
+  state.log.unshift(entry);
+  localStorage.setItem('refract_log', JSON.stringify(state.log));
+  renderLog();
+  $('saveBtn').textContent = 'Saved ✓';
+  setTimeout(()=> { if($('saveBtn')) $('saveBtn').textContent = 'Save'; }, 1500);
+}
+
+function renderLog(){
+  const list = $('logList');
+  if(state.log.length === 0){
+    list.innerHTML = `<div class="log-empty">Nothing saved yet — refract a topic, then hit "Save" in the readout.</div>`;
+    return;
+  }
+  list.innerHTML = state.log.map(entry => {
+    const date = new Date(entry.ts);
+    const dateStr = date.toLocaleDateString(undefined, {month:'short', day:'numeric'});
+    const dots = entry.cards.map(c=>`<span style="background:${c.hex}"></span>`).join('');
+    return `
+      <div class="log-item" data-id="${entry.id}">
+        <div class="t">"${entry.topic}"</div>
+        <div class="meta"><span>${entry.cards.length} lenses · ${entry.runtime} min</span><span>${dateStr}</span></div>
+        <div class="dots">${dots}</div>
+      </div>`;
+  }).join('');
+  document.querySelectorAll('.log-item').forEach(item=>{
+    item.onclick = ()=>{
+      const id = parseInt(item.dataset.id,10);
+      const entry = state.log.find(e=>e.id===id);
+      if(!entry) return;
+      state.topic = entry.topic;
+      state.runtime = entry.runtime;
+      $('topicDisplay').textContent = entry.topic;
+      $('runtimeSlider').value = entry.runtime;
+      $('runtimeVal').textContent = entry.runtime + ' min';
+      state.activeLenses = new Set(entry.cards.map(c=>c.lensId));
+      renderLensGrid();
+      renderReadout(entry.topic, entry.cards);
+      closeDrawer();
+      document.querySelector('.readout-section').scrollIntoView({behavior:'smooth'});
+    };
+  });
+}
+renderLog();
+
+function openDrawer(){ $('logDrawer').classList.add('open'); $('scrim').classList.add('open'); }
+function closeDrawer(){ $('logDrawer').classList.remove('open'); $('scrim').classList.remove('open'); }
+$('logToggleBtn').onclick = openDrawer;
+$('logCloseBtn').onclick = closeDrawer;
+$('scrim').onclick = closeDrawer;
+
+/* =========================================================
+   PRACTICE MODAL
+========================================================= */
+let practiceMode = 'cuff';
+let practiceSeconds = 0;
+let practiceInterval = null;
+let practiceRunning = false;
+
+function fmt(s){
+  const m = Math.floor(s/60).toString().padStart(2,'0');
+  const sec = (s%60).toString().padStart(2,'0');
+  return `${m}:${sec}`;
+}
+
+function openPractice(){
+  $('practiceOverlay').classList.add('open');
+  syncPracticeTopic();
+  resetPractice();
+}
+function closePractice(){
+  $('practiceOverlay').classList.remove('open');
+  pausePractice();
+}
+function syncPracticeTopic(){
+  $('practiceTopic').textContent = state.topic;
+  if(practiceMode === 'deep' && state.currentCards){
+    $('practiceNotes').classList.add('show');
+    $('practiceNotes').innerHTML = state.currentCards.map(c=>`
+      <div class="n" style="--card-color:${c.hex}"><b>${c.name}</b>${c.text}</div>
+    `).join('');
+  } else {
+    $('practiceNotes').classList.remove('show');
+    $('practiceNotes').innerHTML = '';
+  }
+}
+
+$('practiceBtn').onclick = openPractice;
+$('practiceCloseBtn').onclick = closePractice;
+
+document.querySelectorAll('.mode-tab').forEach(tab=>{
+  tab.onclick = ()=>{
+    document.querySelectorAll('.mode-tab').forEach(t=>t.classList.remove('active'));
+    tab.classList.add('active');
+    practiceMode = tab.dataset.mode;
+    resetPractice();
+    syncPracticeTopic();
+  };
+});
+
+function resetPractice(){
+  pausePractice();
+  if(practiceMode === 'cuff'){
+    practiceSeconds = 120;
+    $('practiceHint').textContent = 'Speak until the timer hits zero — no notes, no pausing.';
+  } else {
+    practiceSeconds = 0;
+    $('practiceHint').textContent = 'Untimed. Use your spectrum notes below and just keep talking.';
+  }
+  $('practiceTimer').textContent = fmt(practiceSeconds);
+  $('practiceStartBtn').textContent = 'Start';
+}
+
+function beep(){
+  try{
+    const ctx = new (window.AudioContext||window.webkitAudioContext)();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.frequency.value = 440;
+    gain.gain.setValueAtTime(0.15, ctx.currentTime);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.35);
+  }catch(e){}
+}
+
+function tickPractice(){
+  if(practiceMode === 'cuff'){
+    practiceSeconds--;
+    if(practiceSeconds <= 0){
+      practiceSeconds = 0;
+      $('practiceTimer').textContent = fmt(0);
+      pausePractice();
+      beep();
+      $('practiceHint').textContent = "Time's up.";
+      return;
+    }
+  } else {
+    practiceSeconds++;
+  }
+  $('practiceTimer').textContent = fmt(practiceSeconds);
+}
+
+function startPractice(){
+  practiceRunning = true;
+  $('practiceStartBtn').textContent = 'Pause';
+  practiceInterval = setInterval(tickPractice, 1000);
+}
+function pausePractice(){
+  practiceRunning = false;
+  clearInterval(practiceInterval);
+  if($('practiceStartBtn')) $('practiceStartBtn').textContent = 'Start';
+}
+
+$('practiceStartBtn').onclick = ()=>{
+  practiceRunning ? pausePractice() : startPractice();
+};
+$('practiceResetBtn').onclick = resetPractice;
+</script>
+</body>
+</html>
